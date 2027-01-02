@@ -655,7 +655,8 @@ footer.felt:after{bottom:22%}}
 .company-logo:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #fff2;pointer-events:none}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.role-head:hover .company-logo,.role-head:focus-visible .company-logo{transform:translateY(-2px) scale(1.045);box-shadow:0 6px 14px #00171270}}
 @media(max-width:760px){.role-head .company-logo{width:42px;grid-row:span 2}}
-.wheel .crosspiece{filter:drop-shadow(1.8px 4.8px 2.1px #150600bb)}.wheel .brass-cap{filter:drop-shadow(1px 2px 1px #170701b3);pointer-events:none}
+.wheel .crosspiece{filter:contrast(.82) saturate(.86) brightness(1.055) drop-shadow(1px 3px 1.4px #15060080)}.wheel .brass-cap{filter:contrast(.8) saturate(.88) brightness(1.06) drop-shadow(1px 1px 1px #17070170);pointer-events:none}.wheel .rosewood{filter:saturate(.84) contrast(.88)}
+header .bar a.word{font:italic 32px/1.15 var(--serif);letter-spacing:-.055em;gap:9px;white-space:nowrap;color:var(--ivory)}header .bar a.word svg{width:21px;margin:0;transform-origin:center 75%;transition:transform .35s var(--ease)}@media(max-width:650px){header .bar a.word{font-size:26px;gap:6px}header .bar a.word svg{width:17px}}@media(max-width:410px){header .bar a.word{font-size:23px}header .bar{gap:8px;justify-content:space-between}}@media(max-width:354px){header .bar a.word{font-size:21px;gap:4px}header .bar a.word svg{width:14px}header .bar .touch svg{display:none}header .bar a:not(.word){font-size:13px}}@media(prefers-reduced-motion:no-preference){header .bar a.word:is(:hover,:focus-visible) svg{transform:rotate(-12deg) translateY(-2px)}}
 /* Scale the stack artwork and the type as a single figure. */
 .sc-data{container-type:inline-size}
 .scout .cohorts{position:relative;isolation:isolate;overflow:hidden;padding:5cqw 4.5cqw 4.8cqw;border-radius:17px;background:radial-gradient(ellipse at 46% 65%,#186049 0,#104832 47%,#082f25 90%);box-shadow:inset 0 1px 0 #fff1c416,inset 0 -6px 50px #01161161,0 9px 28px #00140c29;border:1px solid #ddbf7a61;line-height:1.2}
@@ -895,7 +896,7 @@ input[type=range][data-caught]::-moz-range-thumb{box-shadow:0 0 0 2px #111922,0 
 <header>
 <div class="wrap bar">
 <a class="word" aria-label="Alex Xiao, home" href="#home">
-<svg viewBox="0 0 100 100" class="suit" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M50 4C43 20 6 37 6 59C6 81 33 88 46 67Q45 84 31 96H69Q55 84 54 67C67 88 94 81 94 59C94 37 57 20 50 4Z" fill="currentColor"/></svg>ax.</a>
+<svg viewBox="0 0 100 100" class="suit" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M50 4C43 20 6 37 6 59C6 81 33 88 46 67Q45 84 31 96H69Q55 84 54 67C67 88 94 81 94 59C94 37 57 20 50 4Z" fill="currentColor"/></svg>Alex Xiao</a>
 <nav><a href="#growth">Growth stories</a><a href="#work">Videos</a><a href="#impact">Campaigns</a><a href="#bonus">Mystery spin</a></nav>
 <a class="touch" href="#contact" data-link-ink="line"><svg aria-hidden="true" focusable="false" class="lx-icon lx-mail" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/></svg>Get in touch</a></div></header>
 <div class="wrap lead">
@@ -1488,6 +1489,8 @@ if(!motion.matches && 'IntersectionObserver' in window){
     const axle=el('g',{class:'roulette-spindle','aria-hidden':'true'},rot);
     const insert=(target,key,data)=>el('image',{x:145,y:145,width:210,height:210,href:data,class:key},target);
     insert(axle,'rosewood','ax-g54.webp');
+    el('circle',{cx:C,cy:C,r:97,fill:'#572e26',opacity:'.23'},axle);
+    el('circle',{cx:C,cy:C,r:89,fill:'none',stroke:'#dbb576','stroke-width':'.95',opacity:'.57'},axle);
     insert(axle,'crosspiece','ax-g55.webp');
     insert(svg,'brass-cap','ax-g56.webp');
     // ball
@@ -1987,14 +1990,7 @@ const watch=new IntersectionObserver(entries=>{for(const {target,isIntersecting}
 @media(max-width:389px){.nav .brand .ax-metal{width:26px}.nav .brand{gap:4px}}
 @media(prefers-reduced-motion:no-preference){.ax-word{display:inline-block;vertical-align:baseline;clip-path:inset(-.15em -.15em -.26em)}.ax-word>b{display:inline-block;font:inherit;letter-spacing:inherit;color:inherit}.ax-arrive .ax-word>b{animation:axRise .69s cubic-bezier(.16,.88,.21,1) both;animation-delay:var(--lag)}@keyframes axRise{from{transform:translateY(107%) skewY(7deg);opacity:0}to{transform:none;opacity:1}}}
 </style><script>(()=>{
-const page=1,rm=matchMedia('(prefers-reduced-motion:reduce)'),host=document.querySelector(['.nav .brand','.bar .word','footer .eyebrow'][page]);
-if(host){const mark=document.createElement('canvas');mark.width=246;mark.height=156;mark.className='ax-metal';mark.setAttribute('aria-hidden','true');const ctx=mark.getContext('2d');if(ctx&&window.Path2D){
-const glyph=new Path2D('M1 47L21 4H32L52 47H40L36 38H18L22 29H32L26 15L12 47Z M36 4H49L57 16L65 4H78L64 24L80 47H67L57 32L52 40L47 29L51 24Z');
-const palette=[['#789ec7','#c9efff','#fff','#7c96b3','#4e688c','#ebfbff','#9cb9d7'],['#b27532','#ffe3a2','#fffbe4','#d1923d','#956022','#fff8c7','#ebb960'],['#b26146','#ffbf84','#fff3d3','#cc6944','#974930','#ffe2b1','#e99b69']][page];
-ctx.scale(3,3);function paint(t){ctx.clearRect(0,0,82,52);ctx.save();ctx.clip(glyph);for(let y=0;y<52;y++){let pos=19*Math.sin(y*.105+t*.79)+9*Math.sin(y*.18-t)+Math.sin(t)*20;let g=ctx.createLinearGradient(pos-55,y,pos+130,y);for(let j=0;j<19;j++)g.addColorStop(j/18,palette[j%6]);ctx.fillStyle=g;ctx.fillRect(0,y,82,1.1)}ctx.restore();ctx.strokeStyle='#fff9';ctx.lineWidth=.48;ctx.stroke(glyph)}
-paint(.4);if(page===1){host.lastChild.nodeType===3&&host.lastChild.remove();host.append(mark)}else host.prepend(mark);
-let raf=0,phase=.4;function sweep(delta=3.8){if(rm.matches)return;cancelAnimationFrame(raf);let start=performance.now(),from=phase;function go(now){let p=Math.max(0,Math.min(1,(now-start)/1080));phase=from+delta*(1-(1-p)**3);paint(phase);if(p<1&&!rm.matches)raf=requestAnimationFrame(go)}raf=requestAnimationFrame(go)}host.addEventListener('pointerenter',()=>sweep());host.addEventListener('focus',()=>sweep());host.addEventListener('pointermove',e=>{if(rm.matches||e.pointerType!=='mouse')return;const b=host.getBoundingClientRect();cancelAnimationFrame(raf);phase=(e.clientX-b.x)/b.width*4;paint(phase)});if(window.IntersectionObserver){let seen=new IntersectionObserver(([e])=>{if(e.isIntersecting){seen.disconnect();sweep()}});seen.observe(host)}
-}}
+const page=1,rm=matchMedia('(prefers-reduced-motion:reduce)');
 if(!window.IntersectionObserver||rm.matches)return;
 const watcher=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{if(!isIntersecting)return;watcher.unobserve(target);target.classList.add('ax-arrive');setTimeout(()=>target.classList.remove('ax-arrive'),1100)}),{threshold:.4});
 for(const title of document.querySelectorAll(['#projects .sectionTop h2,#simulations .sec-rail h2','.head h2','#campaigns h2,#videos h2'][page])){if(title.closest('dialog')||title.querySelector('.glint'))continue;let j=0;const walk=document.createTreeWalker(title,NodeFilter.SHOW_TEXT),text=[];while(walk.nextNode())text.push(walk.currentNode);for(let n of text){if(!n.textContent.trim())continue;let frag=document.createDocumentFragment();for(let word of n.textContent.split(/(\s+)/)){if(!word.trim()){frag.append(word);continue}let box=document.createElement('span'),b=document.createElement('b');b.textContent=word;box.className='ax-word';box.style.setProperty('--lag',j++*85+'ms');box.append(b);frag.append(box)}n.replaceWith(frag)}watcher.observe(title)}
